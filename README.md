@@ -47,12 +47,32 @@ Install the dependencies:
 pip install -r requirements.txt
 ```
 
-Make sure Ollama is running and has the model:
+### Choosing an LLM Provider
+
+The agent supports multiple LLM providers. By default it uses Ollama locally, but you can switch to OpenAI or Gemini by setting an API key.
+
+**Option 1: Local Ollama (default, no API key needed)**
 
 ```bash
 ollama serve
 ollama pull llama3.2:3b
 ```
+
+**Option 2: OpenAI (GPT-4o-mini)**
+
+Create a `.env` file in the project root:
+```
+OPENAI_API_KEY=sk-your-key-here
+```
+
+**Option 3: Google Gemini (Gemini 1.5 Flash)**
+
+Create a `.env` file in the project root:
+```
+GEMINI_API_KEY=your-key-here
+```
+
+The agent auto detects which key is set and picks the right provider. If you set both, it prefers OpenAI. Check `.env.example` for reference.
 
 Then run the web app:
 

@@ -6,19 +6,15 @@ Uses Ollama (llama3.2:3b) for intent classification and response generation.
 """
 
 import re
-from langchain_ollama import ChatOllama
 from langchain_core.messages import HumanMessage, AIMessage, SystemMessage
 from .state import AgentState
 from .rag import get_rag_pipeline
 from .tools import mock_lead_capture
+from .config import get_llm
 
 
-# LLM instance (local Ollama)
-llm = ChatOllama(
-    model="llama3.2:3b",
-    temperature=0.3,
-    base_url="http://localhost:11434",
-)
+# LLM instance (auto-detected from env: OpenAI, Gemini, or Ollama)
+llm = get_llm()
 
 
 # --- Intent Classification Node ---

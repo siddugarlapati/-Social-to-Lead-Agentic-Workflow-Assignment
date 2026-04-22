@@ -9,7 +9,6 @@ import os
 import json
 import numpy as np
 from typing import List, Tuple
-from langchain_ollama import OllamaEmbeddings
 from langchain_community.vectorstores import FAISS
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.documents import Document
@@ -69,13 +68,11 @@ def load_knowledge_documents() -> List[Document]:
 
 
 class RAGPipeline:
-    """RAG pipeline using FAISS + Ollama embeddings."""
+    """RAG pipeline using FAISS + auto-detected embeddings."""
 
-    def __init__(self, model_name: str = "llama3.2:3b"):
-        self.embeddings = OllamaEmbeddings(
-            model=model_name,
-            base_url="http://localhost:11434"
-        )
+    def __init__(self):
+        from .config import get_embeddings
+        self.embeddings = get_embeddings()
         self.vector_store = None
         self._initialize()
 
